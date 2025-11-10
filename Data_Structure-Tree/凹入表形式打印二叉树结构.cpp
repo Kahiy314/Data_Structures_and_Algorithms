@@ -4,7 +4,6 @@ using namespace std;
 #define OK 1
 #define ERROR 0
 #define OVERLOAD -2
-#define MAXLENGTH 100 //ÓÃÓÚ¶¯Ì¬·ÖÅäresArrayËùÕ¼ÄÚ´æ´óĞ¡
 typedef int Status;
 
 typedef struct BiTNode {
@@ -19,21 +18,21 @@ Status PrintTreeStructure(BiTree& root);
 int main() {
 	BiTree T;
 
-	cout << "ÇëÊäÈë¶ş²æÊ÷µÄÏÈĞòĞòÁĞ£¨ÓÃ#±íÊ¾¿Õ½Úµã£©: ";
-	PreOrderIniBiTree(T); //ÏÈĞò±éÀú³õÊ¼»¯¶ş²æÊ÷T
+	cout << "è¯·è¾“å…¥äºŒå‰æ ‘çš„å…ˆåºåºåˆ—ï¼ˆç”¨#è¡¨ç¤ºç©ºèŠ‚ç‚¹ï¼‰: ";
+	PreOrderIniBiTree(T); //å…ˆåºéå†åˆå§‹åŒ–äºŒå‰æ ‘T
 
-	PrintTreeStructure(T); //´òÓ¡¶ş²æÊ÷½á¹¹
+	PrintTreeStructure(T); //æ‰“å°äºŒå‰æ ‘ç»“æ„
 
 	return 0;
 }
 
-Status PreOrderIniBiTree(BiTree& T) { //ÏÈĞò±éÀú³õÊ¼»¯¶ş²æÊ÷
+Status PreOrderIniBiTree(BiTree& T) { //å…ˆåºéå†åˆå§‹åŒ–äºŒå‰æ ‘
 	char chars;
 
 	cin >> chars;
 
-	if (chars == '#') T = NULL; //×Ö·ûĞòÁĞÓÃ¡°#¡±Õ¼Î»À´´ú±í¿Õ½áµã
-	else { //¸ù ×ó ÓÒ £¨D L R£©
+	if (chars == '#') T = NULL; //å­—ç¬¦åºåˆ—ç”¨â€œ#â€å ä½æ¥ä»£è¡¨ç©ºç»“ç‚¹
+	else { //æ ¹ å·¦ å³ ï¼ˆD L Rï¼‰
 		T = new BiTNode; T->ch = chars;
 		PreOrderIniBiTree(T->lchild);
 		PreOrderIniBiTree(T->rchild);
@@ -43,29 +42,29 @@ Status PreOrderIniBiTree(BiTree& T) { //ÏÈĞò±éÀú³õÊ¼»¯¶ş²æÊ÷
 
 
 Status RDL_OrderTraversal(BiTree& root, int depth) {
-	if(!root) return OK; //Ò¶×Ó½ÚµãµÄ¡°¹é¡±
+	if(!root) return OK; //å¶å­èŠ‚ç‚¹çš„â€œå½’â€
 
-	//ÓÒ ¸ù ×ó £¨R D L£©£¬¡°ÓÒ¡±±éÀúÓÒ×ÓÊ÷£¬¡°¸ù¡±´òÓ¡µ±Ç°½Úµã£¬¡°×ó¡±±éÀú×ó×ÓÊ÷
+	//å³ æ ¹ å·¦ ï¼ˆR D Lï¼‰ï¼Œâ€œå³â€éå†å³å­æ ‘ï¼Œâ€œæ ¹â€æ‰“å°å½“å‰èŠ‚ç‚¹ï¼Œâ€œå·¦â€éå†å·¦å­æ ‘
 	RDL_OrderTraversal(root->rchild, depth+1);
 
-	for (int i = 0; i < depth; i++) cout << "	"; //Ã¿Ôö¼ÓÒ»²ãÉî¶È£¬´òÓ¡Ò»¸ötab
+	for (int i = 0; i < depth; i++) cout << "	"; //æ¯å¢åŠ ä¸€å±‚æ·±åº¦ï¼Œæ‰“å°ä¸€ä¸ªtab
 	cout << root->ch << endl;
 
 	RDL_OrderTraversal(root->lchild, depth+1);
 
-	return OK; //ÄÚ²¿½ÚµãµÄ¡°¹é¡±
+	return OK; //å†…éƒ¨èŠ‚ç‚¹çš„â€œå½’â€
 }
 
 Status PrintTreeStructure(BiTree& root) {
 
-	cout << endl << "=== ¶ş²æÊ÷½á¹¹£¨°¼Èë±íĞÎÊ½£© ===" << endl;
+	cout << endl << "=== äºŒå‰æ ‘ç»“æ„ï¼ˆå‡¹å…¥è¡¨å½¢å¼ï¼‰ ===" << endl;
 
 	if (!root) {
-		cout << "¿Õ¶ş²æÊ÷" << endl;
+		cout << "ç©ºäºŒå‰æ ‘" << endl;
 		return OK;
 	}
 
-	//´ÓÉî¶È0¿ªÊ¼±éÀú
+	//ä»æ·±åº¦0å¼€å§‹éå†
 	RDL_OrderTraversal(root, 0);
 
 	return OK; 
