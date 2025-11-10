@@ -361,3 +361,18 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# =============================================
+# My personal settings
+# =============================================
+
+# ignore all ".sln"(if not ignored before)
+*.sln
+
+#  ignore all ".vcxproj"(if not ignored before)
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# ignore some files in order to test
+Experiment1.cpp
